@@ -22,12 +22,13 @@ text{fill:var(--text);font-family:system-ui,sans-serif}
 </style></head><body>
 <main>
 <div id="view"><canvas id="tree" role="img" aria-label="Tree of boards"></canvas>
-<header><h1>Board Tree</h1><button id="run">Pause</button><button id="follow" aria-pressed="true">Follow</button>
+<header><h1>Board Tree <small id="version" style="font-size:.7rem;font-weight:400;color:var(--dim)">version 1.1.0</small></h1><button id="run">Pause</button><button id="follow" aria-pressed="true">Follow</button>
 <label>Grow to <select id="limit"><option value="3">turn 3 (about 15 minutes)</option><option value="4">turn 4 (many hours)</option><option value="5">turn 5 (days)</option></select></label>
 <label>This computer <select id="speed"><option value="0">only watches</option><option value="1" selected>helps gently</option><option value="2">helps more</option><option value="3">helps fast</option></select></label>
 <button id="save">Save progress file</button><button id="load">Add a progress file</button><input id="file" type="file" accept=".json,application/json" multiple hidden>
 <button id="fit">Show whole tree</button><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">&minus;</button><button id="reset">Back to the top</button><span id="busy" role="status"></span></header></div>
 <aside>
+<details id="changes" style="margin-bottom:10px"><summary style="cursor:pointer">Version 1.1.0 · What's new</summary><p><b>1.1.0</b> (29 Nov 2026): version number and change list; desktop app that always shows the latest version.</p><p><b>1.0.0</b> (29 Nov 2026): the shared board tree, growing row by row, with 3,905 shots tried on each board.</p></details>
 <h2>How to use</h2>
 <p>The tree grows by itself: each row from left to right, then the row below. Click a board to look at it, double-click to fold its branch away. Drag to move, scroll to zoom. Follow keeps the view on the board being worked on. Each line is a set of angles that all end the same way; thicker lines mean more angles. Green: everything destroyed. Red: game over.</p>
 <p>Dashed blocks are the new bottom row, which the game picks by chance. It is chosen from the board's own history, so everyone who runs this gets the same tree.</p>
