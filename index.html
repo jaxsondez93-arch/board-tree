@@ -435,6 +435,7 @@ function start() {
 }
 $("reset").onclick = start;
 try { $("share").checked = localStorage.getItem("board-tree-share") !== "no"; } catch (e) { /* storage blocked */ }
+if (location.hash === "#watch") $("speed").value = "0";          // for a computer that should stay cool
 $("share").onchange = () => { try { localStorage.setItem("board-tree-share", $("share").checked ? "yes" : "no"); } catch (e) { /* storage blocked */ } if ($("share").checked) send(); };
 S.open().then(async (s) => { store = s; const first = pull(); await Promise.race([first, new Promise((ok) => setTimeout(ok, 6000))]); start(); setInterval(pull, 5 * 60 * 1000); });
 </script></body></html>
