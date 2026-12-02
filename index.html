@@ -169,7 +169,10 @@ let fetched = new Set(), sharedBoards = 0, sent = 0, outbox = [], sending = fals
 const sharedNote = (extra) => { $("shared").textContent = `${sharedBoards.toLocaleString()} boards received from the shared tree, ${sent.toLocaleString()} sent from here.${extra ? " " + extra : ""}`; };
 async function pull() {                          // boards others have finished: added to this browser's saved progress, and checked before first use
   try {
-    const ask = async (name) => { const r = await fetch(SHARE.site + "data/" + name, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); };
+    const ask = async (name) => {                  // shards may be plain .json or compressed .json.gz (same boards either way)
+      const r = await fetch(SHARE.site + "data/" + name, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status);
+      return name.endsWith(".gz") ? new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json() : r.json();
+    };
     const index = await ask("index.json"); if (index.version !== S.VERSION) { sharedNote("The shared tree uses another version: reload the page."); return; }
     for (const shard of index.shards) {
       if (fetched.has(shard.name)) continue;
